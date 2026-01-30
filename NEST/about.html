@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Us - Nest Tech Park</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="mystyle.css" />
+    <style>
+      .about-hero { display:flex; align-items:center; gap:2rem; padding:3rem 2rem; flex-wrap:wrap; }
+      .about-hero > div:first-child { flex:1; min-width:300px; }
+      .about-hero > div:last-child { flex:0 0 auto; max-width:420px; }
+      .about-hero img { width:100%; height:auto; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12); }
+      .about-hero > div:last-child img { display:block; max-width:420px; height:auto; }
+      #aboutPhotoModal img, #aboutModalImg { width:100%; height:auto; max-height:80vh; object-fit:cover; display:block; }
+      header.card img { max-height:56px; width:auto; display:block; }
+      @media (max-width:600px){
+        .about-hero { padding:2rem 1rem; }
+        header.card { padding:0.6rem; }
+        header.card img { max-height:42px; }
+      }
+      .card { background:#fff; padding:1.25rem; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.06); }
+      .team { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+      .team .member { padding:0.75rem; text-align:center; }
+    </style>
+  </head>
+  <body>
+    <header class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="index.html" style="display:inline-block;">
+          <img src="https://nestdigital.com/wp-content/uploads/2023/04/Group-82.png" alt="Nest Digital" style="height:48px;display:block;" />
+        </a>
+        <h1 style="margin:0;font-size:1.1rem;">Nest Tech Park</h1>
+      </div>
+      <nav>
+        <a href="index.html">Home</a> |
+        <a href="service.html">Services</a> |
+        <a href="cloud.html">Cloud</a> |
+        <a href="contatc.html">Contact</a>
+      </nav>
+    </header>
+
+    <main style="max-width:1000px;margin:2rem auto;">
+      <section class="about-hero">
+        <div>
+          <h2>About Nest Tech Park</h2>
+          <p>Established to foster innovation and collaboration, Nest Tech Park provides modern infrastructure, coworking spaces, and technical services for startups and enterprises. We combine campus-grade facilities with a community-first approach to help teams grow faster.</p>
+          <p><strong>Our Mission:</strong> Empower technology teams with people-first spaces, mentorship, and access to resources that accelerate product development.</p>
+        </div>
+
+        <div>
+          <img src="images/building-placeholder.jpg" alt="Nest building" onerror="this.src='https://nestdigital.com/wp-content/uploads/2023/04/Group-82.png'" />
+          <p style="font-size:0.9rem;color:#666;margin-top:0.4rem;">Replace <strong>images/building-placeholder.jpg</strong> with the building photo for best results.</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:1.25rem">
+        <h3>What We Offer</h3>
+        <ul>
+          <li>Well-equipped office and meeting rooms</li>
+          <li>High-speed internet and secure networking</li>
+          <li>Mentorship, community events and workshops</li>
+          <li>Access to partner programs and investors</li>
+        </ul>
+      </section>
+
+      <section class="card" style="margin-top:1.25rem">
+        <h3>Our Story</h3>
+        <p>Since our founding, we've hosted dozens of startups and supported hundreds of events that bring people together. Nest Tech Park is more than a space—it's an ecosystem where ideas become products.</p>
+      </section>
+      <section class="card" style="margin-top:1.25rem">
+        <h3>Team</h3>
+        <div class="team">
+          <div class="member">
+            <strong>Dr.N.Jehangir</strong>
+            <div>Founder</div>
+          </div>
+          <div class="member">
+            <strong>Mr.shabu Shumsudeen</strong>
+            <div>Operations Head</div>
+          </div>
+          <div class="member">
+            <strong>Nazneen Jehangir</strong>
+            <div>Ceo</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:1.25rem; text-align:center;">
+        <h3>Get in touch</h3>
+        <p>Want to visit or partner with us? <a href="contatc.html">Contact our team</a> or drop by the campus.</p>
+      </section>
+    </main>
+
+    <footer style="text-align:center;padding:1rem;color:#666;">&copy; 2026 Nest Tech Park</footer>
+
+    <!-- Photo modal shown on page entry. Uses local image first, falls back to Nest Digital logo. -->
+    <div id="aboutPhotoModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:9999;visibility:hidden;opacity:0;transition:opacity .22s;">
+      <div style="max-width:920px;width:100%;"> 
+        <div class="card" style="position:relative;overflow:hidden;">
+          <button id="aboutModalClose" style="position:absolute;right:10px;top:8px;border:none;background:transparent;font-size:1.5rem;cursor:pointer;">&times;</button>
+          <img id="aboutModalImg" src="images/building-placeholder.jpg" alt="Nest building" style="width:100%;height:auto;display:block;" onerror="this.src='https://nestdigital.com/wp-content/uploads/2023/04/Group-82.png'" />
+          <div style="padding:0.75rem;text-align:center;color:#444;"><strong>Welcome to Nest Tech Park</strong><div style="font-size:0.95rem;color:#666;">Explore our campus and services.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        var modal = document.getElementById('aboutPhotoModal');
+        var close = document.getElementById('aboutModalClose');
+        function show(){ modal.style.visibility='visible'; modal.style.opacity='1'; }
+        function hide(){ modal.style.opacity='0'; setTimeout(function(){ modal.style.visibility='hidden'; },220); }
+        window.addEventListener('DOMContentLoaded', function(){ setTimeout(show,250); });
+        close.addEventListener('click', hide);
+        modal.addEventListener('click', function(e){ if(e.target===modal) hide(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') hide(); });
+      })();
+    </script>
+  </body>
+</html>
